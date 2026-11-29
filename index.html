@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Diary</title>
+  <link rel="icon" href="images.png" type="image/x-icon">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="navbar">
+      <a class="brand" href="#" aria-label="Daily Diary home">
+        <img src="https://gndec.ac.in/ncist2025/res/images/logos/light.png" alt="GNDEC">
+        <div class="brand-copy">
+          <span>Training Report</span>
+          <strong>Daily Diary</strong>
+        </div>
+      </a>
+      <div class="header-actions">
+        <div class="header-badge">MERN Development</div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"></path></svg>
+          <span class="theme-toggle-label">Dark mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Summer Training 2026</span>
+        <h2>My learning journey</h2>
+        <p>Explore the topics, projects and milestones from 4 Weeks of hands-on MERN stack training.</p>
+      </div>
+
+      <div class="controls" aria-label="Training resources">
+        <a href="https://chatid-kohl.vercel.app" target="_blank" rel="noopener" class="resource-link">
+          <span>Project</span>
+          <small>View live app</small>
+        </a>
+        <a href="HartejSinghTr-103.pdf" target="_blank" rel="noopener" class="resource-link">
+          <span>Report</span>
+          <small>Open PDF</small>
+        </a>
+        <button class="resource-link certificate-trigger" id="certificateTrigger" type="button" aria-haspopup="dialog">
+          <span>Certificate</span>
+          <small>View details</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <aside class="day-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="section-kicker">Training log</span>
+            <h3>Choose a day</h3>
+          </div>
+          <span class="day-count">4 Weeks</span>
+        </div>
+        <div class="day-progress" role="progressbar" id="dayProgress" aria-label="Selected training day" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0">
+          <span class="day-progress-fill" id="dayProgressFill"></span>
+        </div>
+        <p class="day-progress-label" id="dayProgressLabel" aria-live="polite">Choose a day to view its report.</p>
+        <div class="days-container" id="daysContainer" aria-label="Select a training day"></div>
+      </aside>
+
+      <article class="report-card" id="reportCard">
+        <div class="report-toolbar">
+          <div class="student-avatar" aria-hidden="true">HS</div>
+          <div class="student-details">
+            <span>Student profile</span>
+            <strong>Hartej Singh</strong>
+          </div>
+          <button id="downloadBtn" class="download-btn" type="button" aria-label="Download report as PDF">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/></svg>
+            Download PDF
+          </button>
+        </div>
+
+        <div class="info">
+          <div><span>Class</span><strong>CSE E2</strong></div>
+          <div><span>URN</span><strong>2302882</strong></div>
+          <div><span>CRN</span><strong>2315265</strong></div>
+        </div>
+
+        <div class="report-content">
+          <span class="report-label">Daily report</span>
+          <h3 id="dayTitle">Select a day to view the report.</h3>
+          <p id="dayReport">Choose a day from the training log to read the summary of lessons and practical work covered.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <span>Hartej Singh</span>
+    <span>2315265</span>
+    <span>CSE E2</span>
+    <span>Web Development (MERN)</span>
+  </footer>
+
+  <dialog class="certificate-dialog" id="certificateDialog" aria-labelledby="certificateTitle">
+    <div class="certificate-dialog-header">
+      <div>
+        <span class="section-kicker">Training achievement</span>
+        <h2 id="certificateTitle">Certificate</h2>
+      </div>
+      <div class="certificate-actions">
+        <button class="zoom-control" id="zoomOut" type="button" aria-label="Zoom out">−</button>
+        <span class="zoom-level" id="zoomLevel" aria-live="polite">100%</span>
+        <button class="zoom-control" id="zoomIn" type="button" aria-label="Zoom in">+</button>
+        <button class="zoom-reset" id="zoomReset" type="button">Reset</button>
+        <a class="certificate-download" href="stepcertificate.jpeg" download="Hartej_Singh_Certificate.jpeg">Download</a>
+        <button class="dialog-close" id="certificateClose" type="button" aria-label="Close certificate preview">&times;</button>
+      </div>
+    </div>
+    <div class="certificate-image-wrap" id="certificateImageViewport">
+      <img id="certificateImage" src="stepcertificate.jpeg" alt="MERN stack web development training certificate for Hartej Singh">
+    </div>
+  </dialog>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
